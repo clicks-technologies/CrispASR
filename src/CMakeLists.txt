@@ -255,7 +255,7 @@ if (CRISPASR_NO_C2PA_NATIVE)
     target_compile_definitions(crispasr-lib PUBLIC CRISPASR_NO_C2PA_NATIVE)
 else()
     # Sources vendored from the standalone c2pa-audio repo (git submodule).
-    set(_c2pa_audio_dir ${CMAKE_SOURCE_DIR}/third_party/c2pa-audio)
+    set(_c2pa_audio_dir ${crispasr_SOURCE_DIR}/third_party/c2pa-audio)
     add_library(crispasr_c2pa_native STATIC
         ${_c2pa_audio_dir}/src/c2pa_native.cpp
         ${_c2pa_audio_dir}/third_party/uecc/uECC.c)
@@ -1085,7 +1085,7 @@ endif()
 # own hand-rolled ggml graph builders and intentionally do NOT link this
 # target; they stay free of the per-architecture llama-model code.
 # ---------------------------------------------------------------------------
-set(LLAMA_CORE_DIR ${CMAKE_SOURCE_DIR}/examples/talk-llama)
+set(LLAMA_CORE_DIR ${crispasr_SOURCE_DIR}/examples/talk-llama)
 file(GLOB LLAMA_CORE_MODELS CONFIGURE_DEPENDS ${LLAMA_CORE_DIR}/models/*.cpp)
 add_library(crispasr-llama-core STATIC
             ${LLAMA_CORE_DIR}/llama.cpp
@@ -1155,7 +1155,7 @@ endif()
 # Index-Echo combines the shared AuT tower and a private Qwen3.5 decoder.
 add_library(index_echo STATIC index_echo.cpp index_echo.h)
 target_include_directories(index_echo PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_include_directories(index_echo PRIVATE ${CMAKE_SOURCE_DIR}/crisp_audio/include)
+target_include_directories(index_echo PRIVATE ${crispasr_SOURCE_DIR}/crisp_audio/include)
 target_compile_features(index_echo PUBLIC cxx_std_17)
 target_link_libraries(index_echo PUBLIC crispasr-core ggml ggml-base Threads::Threads
                       PRIVATE crisp_audio crispasr-llama-core)
@@ -2644,14 +2644,14 @@ target_compile_features   (crispasr-vad-encdec PUBLIC cxx_std_17)
 target_link_libraries     (crispasr-vad-encdec PUBLIC ggml ggml-base crispasr_link_ggml_cpu)
 
 # webrtc-vad — WebRTC GMM-based VAD (no model file, pure algorithmic)
-set(_webrtc_vad_dir ${CMAKE_SOURCE_DIR}/third_party/webrtc)
+set(_webrtc_vad_dir ${crispasr_SOURCE_DIR}/third_party/webrtc)
 file(GLOB_RECURSE _webrtc_vad_c_sources ${_webrtc_vad_dir}/*.c)
 add_library(webrtc-vad STATIC
     webrtc_vad.h webrtc_vad.cpp
     ${_webrtc_vad_c_sources})
 set_target_properties(webrtc-vad PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(webrtc-vad PUBLIC .)
-target_include_directories(webrtc-vad PRIVATE ${CMAKE_SOURCE_DIR}/third_party)
+target_include_directories(webrtc-vad PRIVATE ${crispasr_SOURCE_DIR}/third_party)
 target_compile_features(webrtc-vad PUBLIC cxx_std_17)
 # WEBRTC_POSIX makes the vendored spl_init.c take its `#include <pthread.h>`
 # branch (spl_init.c:95); on Windows/MSVC there is no pthread.h, so it must fall

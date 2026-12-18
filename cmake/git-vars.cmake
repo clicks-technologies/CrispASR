@@ -3,7 +3,7 @@ find_package(Git)
 # the commit's SHA1
 execute_process(COMMAND
     "${GIT_EXECUTABLE}" describe --match=NeVeRmAtCh --always --abbrev=8
-    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    WORKING_DIRECTORY "${crispasr_SOURCE_DIR}"
     OUTPUT_VARIABLE GIT_SHA1
     RESULT_VARIABLE GIT_SHA1_RC
     ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE)
@@ -24,7 +24,7 @@ endif()
 # and no localized substrings, so it survives the round-trip.
 execute_process(COMMAND
     "${GIT_EXECUTABLE}" log -1 --format=%ad --date=iso-strict
-    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    WORKING_DIRECTORY "${crispasr_SOURCE_DIR}"
     OUTPUT_VARIABLE GIT_DATE
     RESULT_VARIABLE GIT_DATE_RC
     ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE)
@@ -46,7 +46,7 @@ string(REPLACE " " "_" GIT_DATE "${GIT_DATE}")
 # the C string literal.
 execute_process(COMMAND
     "${GIT_EXECUTABLE}" log -1 --format=%s
-    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    WORKING_DIRECTORY "${crispasr_SOURCE_DIR}"
     OUTPUT_VARIABLE GIT_COMMIT_SUBJECT
     RESULT_VARIABLE GIT_SUBJECT_RC
     ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE)

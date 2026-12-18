@@ -12,7 +12,7 @@ if (DEFINED _CRISPASR_C2PA_INCLUDED)
 endif()
 set(_CRISPASR_C2PA_INCLUDED ON)
 
-set(_c2pa_hint "${CMAKE_SOURCE_DIR}/third_party/c2pa")
+set(_c2pa_hint "${crispasr_SOURCE_DIR}/third_party/c2pa")
 
 # -DCRISPASR_C2PA_FETCH=ON downloads the prebuilt native lib at configure time,
 # cross-platform via CMake's own HTTP + unzip (no bash — works in CI on
